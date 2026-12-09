@@ -1,0 +1,348 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --fundo: #0f1420;
+  --painel: #182033;
+  --dourado: #e3b448;
+  --vermelho: #b3202a;
+  --azul: #3d6fb0;
+  --texto: #eef0f5;
+  --texto-suave: #aab2c5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* =====================================================
+   LAYOUT BASE EM GRID
+   As áreas são criadas SÓ com grid-template-areas
+   e posicionadas SÓ com grid-area.
+   (grid-template-columns abaixo serve apenas para dar
+   largura às colunas; não cria nem posiciona áreas.)
+   ===================================================== */
+.pagina {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 230px 1fr 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  grid-template-areas:
+    "cabecalho cabecalho cabecalho cabecalho"
+    "menu      subtitulo subtitulo subtitulo"
+    "menu      s1        s2        s3"
+    "menu      s4        s5        s6"
+    "menu      s7        s8        s9"
+    "menu      s10       s11       s12"
+    "rodape    rodape    rodape    rodape";
+}
+
+.cabecalho { grid-area: cabecalho; }
+.menu      { grid-area: menu; }
+.subtitulo { grid-area: subtitulo; }
+.s1        { grid-area: s1; }
+.s2        { grid-area: s2; }
+.s3        { grid-area: s3; }
+.s4        { grid-area: s4; }
+.s5        { grid-area: s5; }
+.s6        { grid-area: s6; }
+.s7        { grid-area: s7; }
+.s8        { grid-area: s8; }
+.s9        { grid-area: s9; }
+.s10       { grid-area: s10; }
+.s11       { grid-area: s11; }
+.s12       { grid-area: s12; }
+.rodape    { grid-area: rodape; }
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  background: var(--painel);
+  border-bottom: 3px solid var(--vermelho);
+  border-radius: 6px;
+}
+
+.cabecalho h1 {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dourado);
+  text-align: center;
+}
+
+/* ---------- Menu lateral ---------- */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-self: stretch;
+  padding: 1.25rem 1rem;
+  background: var(--painel);
+  border: 1px solid #2a3350;
+  border-radius: 6px;
+}
+
+.menu h2 {
+  margin-bottom: 0.6rem;
+  color: var(--dourado);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.menu a {
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.6rem 0.5rem;
+  border-left: 3px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  color: var(--dourado);
+  border-left-color: var(--dourado);
+  outline: none;
+}
+
+/* ---------- Subtítulo ---------- */
+.subtitulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--painel);
+  border: 1px solid #2a3350;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.subtitulo h2 {
+  color: var(--dourado);
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+}
+
+/* ---------- Seções (cards) ---------- */
+.card {
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  background: var(--painel);
+  border: 1px solid #2a3350;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--dourado);
+}
+
+.card figure {
+  position: relative;
+  flex: 0 0 125px;
+  aspect-ratio: 2 / 3;            /* proporção de pôster: a imagem aparece inteira */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #26304d, #11172a);
+  border-right: 3px solid var(--vermelho);
+  overflow: hidden;
+}
+
+/* número grande: aparece quando a imagem não carrega */
+.card figure::before {
+  content: attr(data-ordem);
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--dourado);
+  opacity: 0.85;
+}
+
+.card figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+}
+
+.card-info {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 1rem 1rem;
+}
+
+.card .tipo {
+  color: var(--dourado);
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.card h3 {
+  font-size: 1.02rem;
+  margin-bottom: 0.4rem;
+}
+
+.card p {
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.card-serie {
+  border-color: var(--azul);
+}
+.card-serie figure {
+  border-right-color: var(--azul);
+}
+.card-serie .tipo {
+  color: #7fb0f0;
+}
+
+.card-destaque {
+  border-color: var(--dourado);
+  box-shadow: 0 0 14px rgba(227, 180, 72, 0.35);
+}
+.card-destaque figure {
+  border-right-color: var(--dourado);
+}
+
+/* =====================================================
+   SAGAS: etiqueta no card + destaque ao clicar no menu
+   ===================================================== */
+:root {
+  --infinito: #e3b448;
+  --multiverso: #9b6bd6;
+  --doomsday: #d6353f;
+}
+
+.menu .menu-dica {
+  margin-bottom: 0.4rem;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.menu a small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.menu a.link-infinito   { border-left-color: var(--infinito); }
+.menu a.link-multiverso { border-left-color: var(--multiverso); }
+.menu a.link-doomsday   { border-left-color: var(--doomsday); }
+
+.saga {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #111;
+}
+.saga-infinito   .saga { background: var(--infinito); }
+.saga-multiverso .saga { background: var(--multiverso); color: #fff; }
+.saga-doomsday   .saga { background: var(--doomsday); color: #fff; }
+
+.card {
+  scroll-margin-top: 1rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
+}
+
+/* ao clicar numa saga do menu: esmaece todos e destaca só os cards dela */
+.pagina:has(.card:target) .card { opacity: 0.35; }
+
+.pagina:has(#s1:target)  .saga-infinito,
+.pagina:has(#s5:target)  .saga-multiverso,
+.pagina:has(#s12:target) .saga-doomsday {
+  opacity: 1;
+  border-color: var(--dourado);
+  box-shadow: 0 0 16px rgba(227, 180, 72, 0.45);
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  padding: 1rem;
+  background: var(--painel);
+  border-top: 3px solid var(--vermelho);
+  border-radius: 6px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* =====================================================
+   RESPONSIVO: só troca o desenho das áreas
+   ===================================================== */
+@media (max-width: 900px) {
+  .pagina {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "cabecalho cabecalho"
+      "menu      menu"
+      "subtitulo subtitulo"
+      "s1        s2"
+      "s3        s4"
+      "s5        s6"
+      "s7        s8"
+      "s9        s10"
+      "s11       s12"
+      "rodape    rodape";
+  }
+
+  .menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .menu h2 {
+    width: 100%;
+    margin-bottom: 0;
+    text-align: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .pagina {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "cabecalho"
+      "menu"
+      "subtitulo"
+      "s1" "s2" "s3" "s4" "s5" "s6"
+      "s7" "s8" "s9" "s10" "s11" "s12"
+      "rodape";
+  }
+}

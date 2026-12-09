@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Layout em Grid: sequência de filmes e séries da Marvel até Vingadores: Doomsday.">
+  <title>Multiverso em Ordem | Layout Grid</title>
+  <link rel="icon" type="image/jpeg" href="imagens/gato-meme.jpg">
+  <link rel="stylesheet" href="grid.css">
+</head>
+<body>
+
+  <!-- Container grid: todos os blocos abaixo são filhos diretos dele -->
+  <div class="pagina">
+
+    <header class="cabecalho">
+      <h1>Multiverso Marvel</h1>
+    </header>
+
+    <nav class="menu" aria-label="Menu lateral">
+      <h2>Menu</h2>
+      <p class="menu-dica">Clique em uma saga para destacar os cards dela.</p>
+      <a href="#s1" class="link-infinito">Saga do Infinito <small>cards 01 a 04</small></a>
+      <a href="#s5" class="link-multiverso">Saga do Multiverso <small>cards 05 a 11</small></a>
+      <a href="#s12" class="link-doomsday">Doomsday <small>card 12</small></a>
+      <a href="#" class="link-todos">Ver todos</a>
+      <a href="index.html" class="link-flex">Versão Flexbox</a>
+    </nav>
+
+    <div class="subtitulo">
+      <h2>Ordem para assistir até Vingadores: Doomsday</h2>
+    </div>
+
+    <section class="card saga-infinito s1" id="s1">
+      <figure data-ordem="01">
+        <img src="imagens/primeiro-vingador.webp" alt="Capitão América: O Primeiro Vingador" onerror="this.remove()">
+      </figure>
+      <div class="card-info">
+        <span class="saga">Saga do Infinito</span>
+        <p class="tipo">Filme · 2011</p>
+        <h3>Capitão América: O Primeiro Vingador</h3>
+        <p>A origem de Steve Rogers, que foi anunciado para voltar em Doomsday.</p>
+      </div>
+    </section>
+
+    <section class="card saga-infinito s2" id="s2">
+      <figure data-ordem="02">
+        <img src="imagens/vingadores.jpg" alt="Os Vingadores" onerror="this.remove()">
+      </figure>
+      <div class="card-info">
+        <span class="saga">Saga do Infinito</span>
+        <p class="tipo">Filme · 2012</p>
+        <h3>Os Vingadores</h3>
+        <p>A primeira reunião do time contra Loki em Nova York. Esse 2012 vira ponto-chave depois.</p>
+      </div>
+    </section>
+
+    <section class="card saga-infinito s3" id="s3">
+      <figure data-ordem="03">
+        <img src="imagens/guerra-infinita.jpg" alt="Vingadores: Guerra Infinita" onerror="this.remove()">
+      </figure>
+      <div class="card-info">
+        <span class="saga">Saga do Infinito</span>
+        <p class="tipo">Filme · 2018</p>
+        <h3>Vingadores: Guerra Infinita</h3>
+        <p>Thanos reúne as Joias do Infinito e o universo paga o preço.</p>
+      </div>
+    </section>
+
+    <section class="card saga-infinito s4" id="s4">
+      <figure data-ordem="04">
+        <img src="imagens/ultimato.jpg" alt="Vingadores: Ultimato" onerror="this.remove()">
+      </figure>
+      <div class="card-info">
+        <span class="saga">Saga do Infinito</span>
+        <p class="tipo">Filme · 2019</p>
+        <h3>Vingadores: Ultimato</h3>
+        <p>Fecha a Saga do Infinito. Nele, uma versão de Loki escapa em 2012 e abre o multiverso.</p>
+      </div>
+    </section>
+
+    <section class="card card-serie saga-multiverso s5" id="s5">
+      <figure data-ordem="05">
+        <img src="imagens/Loki.webp" alt="Loki" onerror="this.remove()">
+      </figure>
+      <div class="card-info">
+        <span class="saga">Saga do Multiverso</span>
+        <p class="tipo">Série · 2021–2023</p>
+        <h3>Loki (2 temporadas)</h3>
+        <p>Explica a TVA, as variantes e o multiverso. Se só der tempo de ver uma coisa, veja essa.</p>
+      </div>
+    </section>
+
+    <section class="card saga-multiverso s6" id="s6">
+      <figure data-ordem="06">
+        <img src="imagens/sem-volta.jpg" alt="Homem-Aranha: Sem Volta Para Casa" onerror="this.remove()">
+      </figure>
+      <div class="card-info">
+        <span class="saga">Saga do Multiverso</span>
+        <p class="tipo">Filme · 2021</p>
+        <h3>Homem-Aranha: Sem Volta Para Casa</h3>
+        <p>O multiverso chega ao cinema e vilões de outros universos aparecem.</p>
+      </div>
+    </section>
+
+    <section class="card saga-multiverso s7" id="s7">
+      <figure data-ordem="07">
+        <img src="imagens/multiverso-loucura.jpg" alt="Doutor Estranho no Multiverso da Loucura" onerror="this.remove()">
+      </figure>
+      <div class="card-info">
+        <span class="saga">Saga do Multiverso</span>
+        <p class="tipo">Filme · 2022</p>
+        <h3>Doutor Estranho no Multiverso da Loucura</h3>
+        <p>Mostra as regras e os perigos de viajar entre universos.</p>
+      </div>
+    </section>
+
+    <section class="card saga-multiverso s8" id="s8">
+      <figure data-ordem="08">
+        <img src="imagens/para-sempre.jpg" alt="Pantera Negra: Wakanda Para Sempre" onerror="this.remove()">
+      </figure>
+      <div class="card-info">
+        <span class="saga">Saga do Multiverso</span>
+        <p class="tipo">Filme · 2022</p>
+        <h3>Pantera Negra: Wakanda Para Sempre</h3>
+        <p>Mostra Shuri, Namor e o contexto das alianças de Wakanda.</p>
+      </div>
+    </section>
+
+    <section class="card saga-multiverso s9" id="s9">
+      <figure data-ordem="09">
+        <img src="imagens/deadpool-wolverine.jpg" alt="Deadpool &amp; Wolverine" onerror="this.remove()">
+      </figure>
+      <div class="card-info">
+        <span class="saga">Saga do Multiverso</span>
+        <p class="tipo">Filme · 2024</p>
+        <h3>Deadpool &amp; Wolverine</h3>
+        <p>Os mutantes da Fox entram de vez no MCU e a TVA volta a aparecer.</p>
+      </div>
+    </section>
+
+    <section class="card saga-multiverso s10" id="s10">
+      <figure data-ordem="10">
+        <img src="imagens/thunderbolts.jpg" alt="Thunderbolts*" onerror="this.remove()">
+      </figure>
+      <div class="card-info">
+        <span class="saga">Saga do Multiverso</span>
+        <p class="tipo">Filme · 2025</p>
+        <h3>Thunderbolts*</h3>
+        <p>Apresenta os Novos Vingadores, uma das facções do filme.</p>
+      </div>
+    </section>
+
+    <section class="card saga-multiverso s11" id="s11">
+      <figure data-ordem="11">
+        <img src="imagens/primeiros-passos.jpg" alt="Quarteto Fantástico: Primeiros Passos" onerror="this.remove()">
+      </figure>
+      <div class="card-info">
+        <span class="saga">Saga do Multiverso</span>
+        <p class="tipo">Filme · 2025</p>
+        <h3>Quarteto Fantástico: Primeiros Passos</h3>
+        <p>Apresenta o Quarteto e mostra o Doutor Destino na cena pós-créditos.</p>
+      </div>
+    </section>
+
+    <section class="card card-destaque saga-doomsday s12" id="s12">
+      <figure data-ordem="12">
+        <img src="imagens/doomsday.jpg" alt="Vingadores: Doomsday" onerror="this.remove()">
+      </figure>
+      <div class="card-info">
+        <span class="saga">Doomsday</span>
+        <p class="tipo">Filme · 18/12/2026</p>
+        <h3>Vingadores: Doomsday</h3>
+        <p>Dirigido pelos irmãos Russo, com o Doutor Destino como ameaça. Penúltimo capítulo da Saga do Multiverso.</p>
+      </div>
+    </section>
+
+    <footer class="rodape">
+      <p>Projeto de layout em Grid · Enzio Gabriel e Thailton Veloso · Contato demonstrativo: (11) 4000-0000</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
